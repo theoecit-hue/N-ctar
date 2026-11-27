@@ -145,14 +145,14 @@
 
   <div class="palco">
     <section class="bloco b-cracha" aria-labelledby="h-cracha">
-      <h2 id="h-cracha"><span class="passo">1</span>Escolha um crachá</h2>
-      <p class="dica">Toque no crachá para aproximá-lo do leitor. Na 1ª leitura conta como entrada; na seguinte, como saída.</p>
-      <div class="crachas" id="crachas"></div>
+      <h2 id="h-cracha"><span class="passo">1</span>Crie seu crachá</h2>
+      <p class="dica">Digite seu nome, crie o crachá e toque nele para aproximá-lo do leitor. A 1ª leitura conta como entrada; a seguinte, como saída.</p>
       <form class="novo" id="form-novo">
-        <label for="nome-novo" class="dica" style="flex-basis:100%">Ou crie um crachá com o seu nome:</label>
+        <label for="nome-novo" class="dica" style="flex-basis:100%">Seu nome:</label>
         <input id="nome-novo" maxlength="24" placeholder="Seu nome" autocomplete="off">
         <button class="btn" type="submit">Criar crachá</button>
       </form>
+      <div class="crachas" id="crachas" hidden></div>
     </section>
 
     <section class="bloco" aria-labelledby="h-leitor">
@@ -201,12 +201,7 @@
 
 <script>
 (function () {
-  var crachas = [
-    { nome: "Ana Beatriz", id: "A3:7F:12:09" },
-    { nome: "João Pedro", id: "5C:E1:08:B4" },
-    { nome: "Maria Clara", id: "91:2D:6A:F0" },
-    { nome: "Lucas Gabriel", id: "0E:B9:44:7C" }
-  ];
+  var crachas = [];
   var dentro = {};     // id -> true quando o estudante está na escola
   var registros = [];
   var ocupado = false;
@@ -228,6 +223,7 @@
 
   function desenharCrachas() {
     elCrachas.innerHTML = "";
+    elCrachas.hidden = !crachas.length;
     crachas.forEach(function (c) {
       var b = document.createElement("button");
       b.type = "button";
