@@ -138,6 +138,28 @@
   .techs span { font-family: var(--mono); font-size: 13px; border: 1px dashed var(--muted); border-radius: 8px; padding: 4px 10px; }
   @media (max-width: 700px) { .colunas { grid-template-columns: 1fr; } }
 
+  /* saída autorizada */
+  .saida { border-top: 2px solid var(--fg); padding-top: 28px; display: grid; gap: 20px; }
+  .etapas { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; counter-reset: etapa; }
+  .etapas li { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px; display: grid; gap: 6px; align-content: start; counter-increment: etapa; min-width: 0; }
+  .etapas li::before { content: counter(etapa); width: 30px; height: 30px; border-radius: 50%; background: var(--mel); color: var(--mel-fg); font-weight: 800; display: grid; place-items: center; }
+  .etapas .quem { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); }
+  .etapas b { font-size: 16px; line-height: 1.25; }
+  .etapas p { font-size: 14px; color: var(--muted); }
+  .ticket { justify-self: start; width: 100%; max-width: 230px; background: #FFFDF7; color: #1C1710; font-family: var(--mono); font-size: 12px; line-height: 1.5; padding: 14px 14px 18px; border-radius: 4px;
+            box-shadow: 0 6px 18px rgba(0,0,0,.25); -webkit-mask: radial-gradient(circle 5px at 50% 100%, transparent 98%, #000) 0 0 / 14px 100% repeat-x; mask: radial-gradient(circle 5px at 50% 100%, transparent 98%, #000) 0 0 / 14px 100% repeat-x; }
+  .ticket .tt { font-family: var(--display); font-weight: 800; font-size: 14px; text-align: center; border-bottom: 1px dashed #1C1710; padding-bottom: 6px; margin-bottom: 6px; }
+  .ticket .qr-fake { width: 84px; height: 84px; margin: 8px auto 4px; display: block; }
+  .ticket .c { text-align: center; font-size: 10.5px; }
+  .saida-info { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 28px; align-items: start; }
+  .resultados { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 10px; }
+  .res { border-radius: 12px; padding: 10px 12px; border: 1.5px solid currentColor; font-size: 13px; }
+  .res b { display: block; font-size: 14px; }
+  .res span { color: var(--fg); }
+  .res.ok { color: var(--ok); } .res.alerta { color: var(--saida); } .res.volta { color: var(--muted); }
+  @media (max-width: 900px) { .etapas { grid-template-columns: repeat(2, minmax(0, 1fr)); } .resultados { grid-template-columns: 1fr; } }
+  @media (max-width: 600px) { .etapas { grid-template-columns: 1fr; } .saida-info { grid-template-columns: 1fr; } }
+
   @media (max-width: 900px) {
     .palco { grid-template-columns: 1fr 1fr; }
     .b-cracha { grid-column: 1 / -1; }
@@ -286,6 +308,49 @@
         </ul>
       </section>
     </div>
+
+    <section class="saida" id="saida-autorizada">
+      <span class="eyebrow">App do porteiro</span>
+      <h2 class="grande">Saída do aluno <span>com permissão</span></h2>
+      <p class="lead">Quando um estudante precisa sair antes do horário, a coordenação autoriza, o papel sai impresso com um QR code e o porteiro só libera depois de escanear. Tudo fica registrado e a família é avisada.</p>
+
+      <ol class="etapas">
+        <li><span class="quem">Coordenação</span><b>Autoriza a saída</b><p>Escolhe o motivo, informa quem está autorizando e aproxima o crachá RFID do aluno do leitor.</p></li>
+        <li><span class="quem">Impressora</span><b>Sai o comprovante</b><p>Uma impressora térmica imprime a autorização com o nome do aluno, o motivo e um QR code único. A família recebe o aviso no app.</p></li>
+        <li><span class="quem">Porteiro</span><b>Escaneia o QR</b><p>No celular, o app do porteiro abre a câmera. Ao ler o QR, mostra quem é o aluno e registra a saída com a hora.</p></li>
+        <li><span class="quem">Porteiro</span><b>Marca a volta</b><p>Se o aluno retornar, o porteiro aperta <strong>Voltou</strong> na lista de quem está fora. A volta também fica registrada.</p></li>
+      </ol>
+
+      <div class="saida-info">
+        <div class="ticket" aria-label="Exemplo de comprovante impresso">
+          <div class="tt">NÉCTAR · SAÍDA AUTORIZADA</div>
+          Aluno: Estudante Exemplo<br>
+          Motivo: Consulta médica<br>
+          Autorizado por: Coordenação<br>
+          Data: hoje, 10:15
+          <svg class="qr-fake" viewBox="0 0 21 21" aria-hidden="true" shape-rendering="crispEdges">
+            <path fill="#1C1710" d="M0 0h7v7H0zM14 0h7v7h-7zM0 14h7v7H0z"/>
+            <path fill="#FFFDF7" d="M1 1h5v5H1zM15 1h5v5h-5zM1 15h5v5H1z"/>
+            <path fill="#1C1710" d="M2 2h3v3H2zM16 2h3v3h-3zM2 16h3v3H2zM8 0h1v2H8zM10 1h2v1h-2zM9 3h2v2H9zM12 4h1v3h-1zM8 6h2v1H8zM0 8h2v1H0zM3 8h3v1H3zM8 8h3v3H8zM12 8h2v1h-2zM15 8h1v2h-1zM17 8h4v1h-4zM1 10h2v2H1zM5 10h2v1H5zM13 10h2v2h-2zM18 10h2v2h-2zM9 12h3v1H9zM16 12h1v3h-1zM8 14h2v2H8zM11 14h3v1h-3zM18 14h3v1h-3zM12 16h2v3h-2zM15 16h1v1h-1zM17 16h3v2h-3zM8 18h3v1H8zM15 18h1v3h-1zM9 20h2v1H9zM18 19h2v2h-2z"/>
+          </svg>
+          <div class="c">Apresente na portaria · válido só hoje</div>
+        </div>
+        <div>
+          <h3>O que o porteiro vê ao escanear</h3>
+          <div class="resultados">
+            <div class="res ok"><b>✓ Liberado</b><span>Autorização válida. Mostra o nome, o motivo e quem autorizou, e registra a saída.</span></div>
+            <div class="res alerta"><b>⚠ Já usada</b><span>O mesmo papel não passa duas vezes. O app avisa a hora em que ele já foi usado: não libere de novo.</span></div>
+            <div class="res alerta"><b>⚠ Outro dia</b><span>A autorização só vale no dia em que foi impressa. Papel antigo não libera ninguém.</span></div>
+          </div>
+          <h3 style="margin-top:20px">Quem acompanha</h3>
+          <ul class="lista">
+            <li><span><strong>A direção</strong> vê ao vivo, no quadro <em>Portaria · hoje</em>, quem saiu, a que horas, e quem já voltou.</span></li>
+            <li><span><strong>A família</strong> recebe o aviso da autorização no app dos pais.</span></li>
+            <li><span><strong>O porteiro</strong> entra com a conta da equipe; só ele pode registrar saídas e voltas.</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
 
     <section>
       <h3>Tecnologias que usamos</h3>
