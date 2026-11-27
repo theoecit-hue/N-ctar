@@ -115,6 +115,29 @@
 
   footer { color: var(--muted); font-size: 12px; text-align: center; }
 
+  /* sobre o projeto */
+  .sobre { margin-top: 24px; display: grid; gap: 28px; }
+  .sobre-topo { border-top: 2px solid var(--fg); padding-top: 28px; display: grid; gap: 12px; }
+  .eyebrow { font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: .12em; color: var(--muted); }
+  .sobre h2.grande { margin: 0; font-size: clamp(26px, 4vw, 40px); line-height: 1.1; font-weight: 800; text-wrap: balance; max-width: 22ch; }
+  .sobre h2.grande span { background: var(--mel); color: var(--mel-fg); padding: 0 .15em; }
+  .lead { margin: 0; font-size: 17px; max-width: 65ch; }
+  .selo-ouse { justify-self: start; font-size: 13px; font-weight: 800; background: var(--fg); color: var(--bg); padding: 6px 14px; border-radius: 99px; }
+  .colunas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+  .sobre h3 { margin: 0 0 6px; font-size: 18px; font-weight: 800; }
+  .sobre p { margin: 0; max-width: 65ch; }
+  .fluxo { list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .fluxo li { background: var(--surface); border: 1.5px solid var(--fg); border-radius: 99px; padding: 6px 14px; font-size: 14px; font-weight: 600; display: flex; align-items: center; gap: 8px; }
+  .fluxo li:not(:last-child)::after { content: "→"; margin-left: 4px; color: var(--muted); }
+  .fluxo li b { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+  .lista { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 6px; }
+  .lista li { display: flex; gap: 10px; align-items: baseline; }
+  .lista li::before { content: ""; flex: none; width: 10px; height: 10px; border-radius: 50%; border: 2px solid var(--fg); transform: translateY(1px); }
+  .lista.feito li::before { background: var(--ok); border-color: var(--ok); }
+  .techs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .techs span { font-family: var(--mono); font-size: 13px; border: 1px dashed var(--muted); border-radius: 8px; padding: 4px 10px; }
+  @media (max-width: 700px) { .colunas { grid-template-columns: 1fr; } }
+
   @media (max-width: 900px) {
     .palco { grid-template-columns: 1fr 1fr; }
     .b-cracha { grid-column: 1 / -1; }
@@ -195,6 +218,81 @@
       </table>
     </div>
   </section>
+
+  <article class="sobre" id="sobre">
+    <div class="sobre-topo">
+      <span class="eyebrow">Sobre o projeto</span>
+      <h2 class="grande">O que é o <span>NÉCTAR</span>?</h2>
+      <p class="lead"><strong>Núcleo Escolar de Controle de Trânsito por Antenas de Radiofrequência.</strong> É um sistema criado por estudantes do Curso Técnico em Informática que registra sozinho a entrada e a saída dos estudantes da escola e leva essa informação para a gestão e para as famílias.</p>
+      <span class="selo-ouse">★ Top 10 da Paraíba · Programa Ouse Criar</span>
+    </div>
+
+    <div class="colunas">
+      <section>
+        <h3>O problema</h3>
+        <p>Muitas escolas ainda controlam quem entra e quem sai de forma manual ou com sistemas que não conversam entre si. Os registros ficam lentos, difíceis de consultar e a família quase nunca fica sabendo na hora.</p>
+      </section>
+      <section>
+        <h3>A solução</h3>
+        <p>Cada estudante tem um crachá com uma etiqueta RFID. Ao passar pela portaria, a antena lê o crachá sem fila e sem papel, o sistema guarda a data e a hora, e o responsável recebe uma notificação de entrada ou saída.</p>
+      </section>
+    </div>
+
+    <section>
+      <h3>Como a informação caminha</h3>
+      <ol class="fluxo">
+        <li><b>1</b>Crachá RFID</li>
+        <li><b>2</b>Leitura pela antena</li>
+        <li><b>3</b>Processamento</li>
+        <li><b>4</b>Registro no banco de dados</li>
+        <li><b>5</b>Plataforma web</li>
+        <li><b>6</b>Notificação à família</li>
+        <li><b>7</b>Análise para a gestão</li>
+      </ol>
+    </section>
+
+    <div class="colunas">
+      <section>
+        <h3>Inteligência Artificial de apoio</h3>
+        <p>Um módulo de IA analisa os registros e ajuda a escola a perceber situações que merecem atenção, como estudantes com faltas recorrentes, sugerindo formas de acompanhamento. A IA só apoia: a análise e a decisão continuam com os profissionais da escola.</p>
+      </section>
+      <section>
+        <h3>Quem ganha</h3>
+        <ul class="lista">
+          <li><span><strong>A escola:</strong> registros organizados, rápidos e fáceis de consultar.</span></li>
+          <li><span><strong>A família:</strong> sabe na hora quando o filho chegou e quando saiu.</span></li>
+          <li><span><strong>O estudante:</strong> entrada sem burocracia e acompanhamento mais próximo.</span></li>
+        </ul>
+      </section>
+    </div>
+
+    <div class="colunas">
+      <section>
+        <h3>O que já está pronto</h3>
+        <ul class="lista feito">
+          <li>Protótipo com Arduino e leitor RFID testado</li>
+          <li>Plataforma web e página administrativa</li>
+          <li>Banco de dados integrado</li>
+          <li>Testes internos confirmando que a ideia funciona</li>
+        </ul>
+      </section>
+      <section>
+        <h3>Próximos passos</h3>
+        <ul class="lista">
+          <li>Instalar as antenas de radiofrequência (com o apoio do Ouse Criar)</li>
+          <li>Ampliar os testes em condições reais</li>
+          <li>Ativar as notificações para as famílias</li>
+          <li>Integrar os recursos de Inteligência Artificial</li>
+        </ul>
+      </section>
+    </div>
+
+    <section>
+      <h3>Tecnologias que usamos</h3>
+      <p>O projeto junta, numa mesma solução, o que aprendemos no curso: hardware, programação, banco de dados, desenvolvimento web e IA.</p>
+      <div class="techs"><span>Arduino</span><span>RFID</span><span>Antenas de radiofrequência</span><span>HTML · CSS · JavaScript</span><span>Supabase</span><span>Inteligência Artificial</span></div>
+    </section>
+  </article>
 
   <footer>Projeto NÉCTAR · Curso Técnico em Informática · Simulação: as leituras ficam numa tabela de demonstração, separada dos dados reais dos estudantes.</footer>
 </div>
